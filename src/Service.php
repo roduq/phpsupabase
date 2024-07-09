@@ -22,12 +22,12 @@ class Service {
      * @param $uriBase String API URI base (Ex: "https://abcdefgh.supabase.co/rest/v1/" OR "https://abcdefgh.supabase.co/auth/v1/") 
      * @return void
      */
-    public function __construct(string $apiKey, string $uriBase)
+    public function __construct(string $apiKey, string $uriBase, bool $validateSsl = true)
     {
         $this->apiKey = $apiKey;
         $this->uriBase = $this->formatUriBase($uriBase);
 
-        $this->httpClient = new \GuzzleHttp\Client();
+        $this->httpClient = new \GuzzleHttp\Client(['verify' => $validateSsl]);
         $this->headers['apikey'] = $this->apiKey;
     }
 
